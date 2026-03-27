@@ -18,6 +18,12 @@
 
 # Ejercicio 2: Scalling questions.
 - **a)** 
+    Para escalar el proceso se podria hacer un particionado del proceso por id de contrato o por país del cliente. Otra opción sería paralelizar los workers, donde varios procesos hagan la facturación de una cola.
+- **b)**
+    Revisarel tiempo de consulta y bloqueos para tablas compartidas. Diseñar para que cada factura sea una transacción corta.
+
+- **c)**
+    Hay mas riesgo, ya que al haber mas usuarios hay más picos de CPU yu posibles errores de inconsistencia al cambiar los datos durante el día.
 
 
     
