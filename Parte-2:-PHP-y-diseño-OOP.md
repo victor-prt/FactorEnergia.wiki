@@ -25,3 +25,8 @@ Si hicieramos llamadas fijas, el código quedaría acoplado, ya que el SQL estar
 
 ## Reducción de if/else
 Debido a que cada tarifa tiene un comportamiento diferente, se decide implementar un patrón strategy, ya que la interface tariffPricingStrategyInterface nos permite utilizar dicha interfaz para implementar cada una de las tarifas. Así mismo, añadir una nueva tarifa es tan sencillo como añadir una nueva tarifa al patrón strategy, cosa que organiza mejor el código, nos permite no tocar código que ya está funcionando y evita el `if/else` infinito.
+
+## Tests unitarios
+Añadiria tests unitarios en todo el patrón de diseño strategy utilizado para desarrollar las tarifas, ya que es la parte mas sensible (descuentos, cáclulo por spot, etc.). De esta manera, si una tarifa cambia o se rompe, lo detectamos rápido con los tests unitarios. En el mismo ambiente, añadiria tests a la clase `TariffStrategyResolver` ya que es la que decide que estrategia utilizar por lo que debe probarse que los codigos conocidos se resuleven correctamente y que el código desconocido falla de manera controlada.
+De igual manera, también habria que añadir tests sobre la clase `InvoiceCalculatorService` ya que es la que orquesta todo el proceso de facturación.
+Por otro lado, un test unitario no deberia depender de internet, por eso se propone la creación de un "fake client" que se encargue de devolver los datos de igual manera que lo devuelve el cliente Http para evitar los problemas de una red real (inestabilidad, lentitud, latencia)
