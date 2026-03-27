@@ -1,1 +1,0 @@
-Ejercicios correspondientes a la parte 1
