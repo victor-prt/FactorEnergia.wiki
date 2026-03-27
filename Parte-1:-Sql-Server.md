@@ -80,7 +80,22 @@ Se requiere de unos parámetros de entrada 'contract_id' y 'billing_period', que
 
 Para las consultas anteriores, añadiría los siguientes indices con tal de mejorar el rendimiento.
 1. Debido a que las dos consultas y el SP hacen búsqueda por contrato, restringen por fecha y realizan una suma de kwh consumidos, añadiría una agrupación por contrato y rango de fechas, incluyendo los kwh consumidos en la tabla meter_readings.
-
+```sql
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_meter_readings_contract_date')
+CREATE NONCLUSTERED INDEX IX_meter_readings_contract_date
+ON dbo.meter_readings (contract_id, reading_date)
+INCLUDE (kwh_consumed);
+``
 2. Se debe encontrar rápidamente contratos vinculados a clientes/tarifas, por lo que se crea un indice en la tabla contracts que acelere el filtro de contratos activos para enlazarlos con cliente/tarifa.
-
-3. 
+```sql
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_contracts_status_client')
+CREATE NONCLUSTERED INDEX IX_contracts_status_client
+ON dbo.contracts (status, client_id)
+INCLUDE (tariff_id, cups, start_date, end_date);
+```
+3. Con tal de blindar la regla deuna factura por contrato y mes, implementaria un índice único compuesto en invoices (contract_id, billing_period).
+```sql
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UQ_invoices_contract_period')
+CREATE UNIQUE NONCLUSTERED INDEX UQ_invoices_contract_period
+ON dbo.invoices (contract_id, billing_period);
+```
