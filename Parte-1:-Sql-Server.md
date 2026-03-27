@@ -71,3 +71,7 @@ GROUP BY
     cl.full_name,
     cl.fiscal_id;
 ```
+# Ejercicio 2: Proceso de guardado
+Podemos observar la implementación en el archivo 02_sp_GenerateInvoice.sql
+
+Se requiere de unos parámetros de entrada 'contract_id' y 'billing_period', que son validados a la entrada (debe existir el contrato y no debe existir factura en el periodo establecido, también se comprueba el formato del periodo de facturacion)
