@@ -23,3 +23,9 @@ En esta tabla, podremos observar todos los intentos que se han realizado a la ho
 
 ## Ejercicio 3: Controller/Action
 En esta parte, desarrollamos el controller para la Api, obteniendo y dando formato a las respuestas para la API de ERSE. El controller se encarga de validar el `contract_id`, que haya un contrato existente y que el cliente sea de Portugal. También registramos la ruta POST en el urlManager y se inyecta el componente erseSync que desarrollamos en apartados anteriores, que ejecuta toda la lógica. Por último el `ErseSyncService` nos devuelve la respuesta y gestionamos los diferentes casos de la respuesta para el estado de la tabla.
+
+## Ejercicio 4: Preguntas escritas
+- **a)** Además del estado que hemos añadido en la tabla `erse_contract_sync`, tambien conviene un bloqueo distribuido a nivel de fila antes de llamar a ERSE, de tal manera que dos peticiones paralelas se solapen.
+- **b)** Tal y como hemos desarrollado en caso de caida del sistema ERSE, nuestro cliente dejaría el intento en pending/failed, por lo que podríamos saber que no ha sido sincronizado.
+Una posible solución seria realizar un proceso batch que revisara una cola de contratos no sincronizados y los envie en cierto momento del dia.
+- **c)** Todas las configuraciones deben ir guardadas en los archivos de configuracion, bien sea en el `params.php` o en el `.env
