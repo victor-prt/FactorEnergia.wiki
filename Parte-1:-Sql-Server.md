@@ -72,7 +72,7 @@ GROUP BY
     cl.fiscal_id;
 ```
 # Ejercicio 2: Proceso de guardado
-Podemos observar la implementación en el archivo ```02_sp_GenerateInvoice.sql``
+Podemos observar la implementación en el archivo ```part1-sql/02_sp_GenerateInvoice.sql``
 
 Se requiere de unos parámetros de entrada 'contract_id' y 'billing_period', que son validados a la entrada (debe existir el contrato y no debe existir factura en el periodo establecido, también se comprueba el formato del periodo de facturación). Si un contrato tiene un total de 0kwh, y por lo tanto no tiene lecturas validas, no se crea la factura. Todo va por begin Try.../Begin Catch...throw con tal de conservar y manejar los errores. Utilizamos output inserted con tal de que quien llame al SP reciba inmediatamente la factura generada sin tener que realizar otra consulta.
 
