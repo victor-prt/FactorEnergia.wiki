@@ -20,3 +20,5 @@ En esta tabla, podremos observar todos los intentos que se han realizado a la ho
 - Todas las configuraciones van fuera de la implementación, así todas las configuraciones están en el archivo .env
 - Hemos desarrollado un "fake client" para que se pueda probar el flujo con el cliente ERSE_MOCK
 - Como refactor extra se ha implementado un sender inyectado bajo un patrón factory para que extraiga el envio HTTP a componentes con tal de quitar hardcode y hacer la integración genñerica y sustituible.
+
+## Ejercicio 3: Controller/Action
