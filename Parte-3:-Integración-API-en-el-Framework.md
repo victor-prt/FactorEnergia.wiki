@@ -22,3 +22,4 @@ En esta tabla, podremos observar todos los intentos que se han realizado a la ho
 - Como refactor extra se ha implementado un sender inyectado bajo un patrón factory para que extraiga el envio HTTP a componentes con tal de quitar hardcode y hacer la integración genñerica y sustituible.
 
 ## Ejercicio 3: Controller/Action
+En esta parte, desarrollamos el controller para la Api, obteniendo y dando formato a las respuestas para la API de ERSE. El controller se encarga de validar el `contract_id`, que haya un contrato existente y que el cliente sea de Portugal. También registramos la ruta POST en el urlManager y se inyecta el componente erseSync que desarrollamos en apartados anteriores, que ejecuta toda la lógica. Por último el `ErseSyncService` nos devuelve la respuesta y gestionamos los diferentes casos de la respuesta para el estado de la tabla.
