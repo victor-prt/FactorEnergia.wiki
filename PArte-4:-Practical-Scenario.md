@@ -1,0 +1,8 @@
+# Ejercicio 1: Implementation Approach
+- **a)**Se propone el disparo con un cron que se ejecute a las 3am, debido a que es una hora de baja actividad. También se usa un comando de consola de Yii2 para que se pueda ejecutar cuando se quiera.
+- **b)** 
+1. Se calcula el consumo respecto al mes anterior.
+2. Se selecciona solo los contratos activos.
+3. Se mete el proceso de cada contrato en un try/catch para que un fallo en un contrato no tumbe el lote entero.
+4. Se registra el log
+5. Se envía un mail resumen de la facturación.
