@@ -1,5 +1,9 @@
-# Ejercicio 1: Queries
-## a) Listar todos los contratos activos.
+# Ejercicio 1 — Respuesta corregida y propuesta de mejora
+
+## 1.1 Consultas SQL
+
+### a) Listar todos los contratos activos
+
 ```sql
 SELECT
     c.id AS contract_id,
@@ -11,7 +15,8 @@ INNER JOIN dbo.clients AS cl ON cl.id = c.client_id
 INNER JOIN dbo.tariffs AS t ON t.id = c.tariff_id
 LEFT JOIN dbo.meter_readings AS mr
     ON mr.contract_id = c.id
-   AND YEAR(mr.reading_date) = YEAR(GETDATE())
+   AND mr.reading_date >= DATEFROMPARTS(YEAR(GETDATE()), 1, 1)
+   AND mr.reading_date < DATEFROMPARTS(YEAR(GETDATE()) + 1, 1, 1)
 WHERE c.status = N'active'
 GROUP BY
     c.id,
@@ -19,7 +24,9 @@ GROUP BY
     t.code
 ORDER BY total_kwh_anio_actual DESC;
 ```
-## b) Número de contratos activos por pais y consuma medio mensual
+
+### b) Número de contratos activos por país y consumo medio mensual
+
 ```sql
 SELECT
     p.country,
@@ -52,7 +59,8 @@ LEFT JOIN (
 ) AS k ON k.country = p.country;
 ```
 
-## c) Clientes que tienen al menos un contrato pero que no han recibido nunca una factura.
+### c) Clientes que tienen al menos un contrato, pero que no han recibido nunca una factura
+
 ```sql
 SELECT
     cl.full_name AS nombre_cliente,
@@ -71,29 +79,41 @@ GROUP BY
     cl.full_name,
     cl.fiscal_id;
 ```
-# Ejercicio 2: Proceso de guardado
-Podemos observar la implementación en el archivo `part1-sql/02_sp_GenerateInvoice.sql`
 
-Se requiere de unos parámetros de entrada 'contract_id' y 'billing_period', que son validados a la entrada (debe existir el contrato y no debe existir factura en el periodo establecido, también se comprueba el formato del periodo de facturación). Si un contrato tiene un total de 0kwh, y por lo tanto no tiene lecturas validas, no se crea la factura. Todo va por begin Try.../Begin Catch...throw con tal de conservar y manejar los errores. Utilizamos output inserted con tal de que quien llame al SP reciba inmediatamente la factura generada sin tener que realizar otra consulta.
+## 1.2 Proceso de guardado (SP)
 
-# Ejercicio 3
+La implementación se encuentra en `part1-sql/02_sp_GenerateInvoice.sql`.
 
-Para las consultas anteriores, añadiría los siguientes indices con tal de mejorar el rendimiento.
-1. Debido a que las dos consultas y el SP hacen búsqueda por contrato, restringen por fecha y realizan una suma de kwh consumidos, añadiría una agrupación por contrato y rango de fechas, incluyendo los kwh consumidos en la tabla meter_readings.
+Se requieren dos parámetros de entrada: `contract_id` y `billing_period`.  
+A la entrada se validan reglas de negocio: el contrato debe existir, estar activo, no tener ya una factura para ese periodo y que `billing_period` tenga formato `YYYY-MM`.  
+Si un contrato tiene un total de `0 kWh` (es decir, no hay lecturas válidas), no se crea la factura.  
+Todo está envuelto en `BEGIN TRY ... END TRY / BEGIN CATCH ... THROW` para conservar y manejar correctamente los errores.  
+Además, se utiliza `OUTPUT inserted` para que quien invoque el procedimiento reciba inmediatamente la factura generada sin necesidad de otra consulta.
+
+## 1.3 Índices propuestos
+
+Para las consultas anteriores, añadiría los siguientes índices para mejorar el rendimiento:
+
+1. Dado que las consultas y el SP filtran por contrato, restringen por fecha y agregan `kwh_consumed`, añadiría un índice por contrato y fecha en `meter_readings`, incluyendo `kwh_consumed`.
+
 ```sql
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_meter_readings_contract_date')
 CREATE NONCLUSTERED INDEX IX_meter_readings_contract_date
 ON dbo.meter_readings (contract_id, reading_date)
 INCLUDE (kwh_consumed);
-``
-2. Se debe encontrar rápidamente contratos vinculados a clientes/tarifas, por lo que se crea un indice en la tabla contracts que acelere el filtro de contratos activos para enlazarlos con cliente/tarifa.
+```
+
+2. Para encontrar rápidamente contratos activos y enlazarlos con cliente/tarifa, crearía un índice en `contracts` orientado a ese patrón de consulta.
+
 ```sql
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_contracts_status_client')
 CREATE NONCLUSTERED INDEX IX_contracts_status_client
 ON dbo.contracts (status, client_id)
 INCLUDE (tariff_id, cups, start_date, end_date);
 ```
-3. Con tal de blindar la regla deuna factura por contrato y mes, implementaria un índice único compuesto en invoices (contract_id, billing_period).
+
+3. Para blindar la regla de “una factura por contrato y mes”, implementaría un índice único compuesto en `invoices (contract_id, billing_period)`.
+
 ```sql
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UQ_invoices_contract_period')
 CREATE UNIQUE NONCLUSTERED INDEX UQ_invoices_contract_period
