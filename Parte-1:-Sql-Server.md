@@ -1,6 +1,5 @@
-# Parte 1: SQL Server
-## Ejercicio 1: Queries
-### a) Listar todos los contratos activos.
+# Ejercicio 1: Queries
+## a) Listar todos los contratos activos.
 ```sql
 SELECT
     c.id AS contract_id,
@@ -20,7 +19,7 @@ GROUP BY
     t.code
 ORDER BY total_kwh_anio_actual DESC;
 ```
-### b) Número de contratos activos por pais y consuma medio mensual
+## b) Número de contratos activos por pais y consuma medio mensual
 ```sql
 SELECT
     p.country,
@@ -53,7 +52,7 @@ LEFT JOIN (
 ) AS k ON k.country = p.country;
 ```
 
-### c) Clientes que tienen al menos un contrato pero que no han recibido nunca una factura.
+## c) Clientes que tienen al menos un contrato pero que no han recibido nunca una factura.
 ```sql
 SELECT
     cl.full_name AS nombre_cliente,
