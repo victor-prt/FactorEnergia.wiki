@@ -23,3 +23,5 @@ Para calcular una factura necesitamos dos dependencias:
 
 Si hicieramos llamadas fijas, el código quedaría acoplado, ya que el SQL estaria hardcodeado y seria dificil de probar. `En web.php` registramos el servicio InvoiceCalculatorService donde le pasamos las dos dependencias. Como el precio spot se obtiene de una llamada a una API externa, con latencia y posibles fallos, podemos crearnos un "cliente fake" que devuelva datos formateados de igual manera que nos los devuelve la API para evitarnos estos fallos en entornos locales/tests. Esto se puede hacer debido a que hemos creado la interface `SpotClientInterface`.
 
+## Reducción de if/else
+Debido a que cada tarifa tiene un comportamiento diferente, se decide implementar un patrón strategy, ya que la interface tariffPricingStrategyInterface nos permite utilizar dicha interfaz para implementar cada una de las tarifas. Así mismo, añadir una nueva tarifa es tan sencillo como añadir una nueva tarifa al patrón strategy, cosa que organiza mejor el código, nos permite no tocar código que ya está funcionando y evita el `if/else` infinito.
