@@ -32,3 +32,6 @@ Debido a que cada tarifa tiene un comportamiento diferente, se decide implementa
 Añadiría tests unitarios en todo el patrón de diseño Strategy utilizado para desarrollar las tarifas, ya que es la parte más sensible (descuentos, cálculo por spot, etc.). De esta manera, si una tarifa cambia o se rompe, lo detectamos rápido con los tests unitarios. En el mismo ámbito, añadiría tests a la clase `TariffStrategyResolver`, ya que es la que decide qué estrategia utilizar, por lo que debe probarse que los códigos conocidos se resuelven correctamente y que el código desconocido falla de manera controlada.
 De igual manera, también habría que añadir tests sobre la clase `InvoiceCalculatorService`, ya que es la que orquesta todo el proceso de facturación.
 Por otro lado, un test unitario no debería depender de internet; por eso se propone la creación de un "fake client" que se encargue de devolver los datos de igual manera que lo devuelve el cliente HTTP para evitar los problemas de una red real (inestabilidad, lentitud, latencia).
+
+## Extra
+Se han desarrollado unos tests unitarios para comprobar el correcto funcionamiento del que hablabamos en el último apartado. Los podemos encontrar en la carpeta `tests`. Para ejecutarlos deberemos ejecutar 
