@@ -9,7 +9,7 @@
   4. Se registra el log
   5. Se envía un mail resumen de la facturación.
 
-    En este caso tendríamos dos opciones: o bien ejecutamos el sp de generateInvoice que desarrollamos en el ejercicio
+    En este caso tendríamos dos opciones: o bien ejecutamos el sp de generateInvoice que desarrollamos en el archivo 02_sp_GenerateInvoice.sql en el ejercicio 1.2 o bien podemos implementar el batch llamando directamente al servicio `InvoiceCalculatorService.php` que desarrollamos en el ejercicio 
 
 - **c)**
     
