@@ -74,4 +74,13 @@ GROUP BY
 # Ejercicio 2: Proceso de guardado
 Podemos observar la implementación en el archivo 02_sp_GenerateInvoice.sql
 
-Se requiere de unos parámetros de entrada 'contract_id' y 'billing_period', que son validados a la entrada (debe existir el contrato y no debe existir factura en el periodo establecido, también se comprueba el formato del periodo de facturacion)
+Se requiere de unos parámetros de entrada 'contract_id' y 'billing_period', que son validados a la entrada (debe existir el contrato y no debe existir factura en el periodo establecido, también se comprueba el formato del periodo de facturación). Si un contrato tiene un total de 0kwh, y por lo tanto no tiene lecturas validas, no se crea la factura. Todo va por begin Try.../Begin Catch...throw con tal de conservar y manejar los errores. Utilizamos output inserted con tal de que quien llame al SP reciba inmediatamente la factura generada sin tener que realizar otra consulta.
+
+## Ejercicio 3
+
+Para las consultas anteriores, añadiría los siguientes indices con tal de mejorar el rendimiento.
+1. Debido a que las dos consultas y el SP hacen búsqueda por contrato, restringen por fecha y realizan una suma de kwh consumidos, añadiría una agrupación por contrato y rango de fechas, incluyendo los kwh consumidos en la tabla meter_readings.
+
+2. Se debe encontrar rápidamente contratos vinculados a clientes/tarifas, por lo que se crea un indice en la tabla contracts que acelere el filtro de contratos activos para enlazarlos con cliente/tarifa.
+
+3. 
