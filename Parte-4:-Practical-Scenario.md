@@ -9,7 +9,15 @@
   4. Se registra el log
   5. Se envía un mail resumen de la facturación.
 
-    En este caso tendríamos dos opciones: o bien ejecutamos el sp de generateInvoice que desarrollamos en el archivo 02_sp_GenerateInvoice.sql en el ejercicio 1.2 o bien podemos implementar el batch llamando directamente al servicio `InvoiceCalculatorService.php` que desarrollamos en el ejercicio 
+    En este caso tendríamos dos opciones: o bien ejecutamos el sp de generateInvoice que desarrollamos en el archivo 02_sp_GenerateInvoice.sql en el ejercicio 1.2 o bien podemos implementar el batch llamando directamente al servicio `InvoiceCalculatorService.php` que desarrollamos en el ejercicio 2.2
 
 - **c)**
+    Para controlar los errores sin que estos afecten al lote entero, deberemos poner un try/catch por operación en el bucle, ya que así los errores los almacenamos en un array y sefuimos procesando el resto.
+- **d)**
+    Para evitar duplicados, haremos un indice donde en la tabla invoices solo se pueda tener un único `contract_id` para un único `billing_period`.
+
+# Ejercicio 2: Scalling questions.
+- **a)** 
+
+
     
