@@ -85,7 +85,7 @@ GROUP BY
 La implementación se encuentra en `part1-sql/02_sp_GenerateInvoice.sql`.
 
 Se requieren dos parámetros de entrada: `contract_id` y `billing_period`.  
-A la entrada se validan reglas de negocio: el contrato debe existir, estar activo, no tener ya una factura para ese periodo y que `billing_period` tenga formato `YYYY-MM`.  
+A la entrada se validan reglas de negocio: el contrato debe existir, estar activo, no tener ya una factura para ese período y que `billing_period` tenga formato `YYYY-MM`.  
 Si un contrato tiene un total de `0 kWh` (es decir, no hay lecturas válidas), no se crea la factura.  
 Todo está envuelto en `BEGIN TRY ... END TRY / BEGIN CATCH ... THROW` para conservar y manejar correctamente los errores.  
 Además, se utiliza `OUTPUT inserted` para que quien invoque el procedimiento reciba inmediatamente la factura generada sin necesidad de otra consulta.
