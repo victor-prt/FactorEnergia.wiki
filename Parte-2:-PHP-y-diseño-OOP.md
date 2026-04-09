@@ -34,4 +34,5 @@ De igual manera, también habría que añadir tests sobre la clase `InvoiceCalcu
 Por otro lado, un test unitario no debería depender de internet; por eso se propone la creación de un "fake client" que se encargue de devolver los datos de igual manera que lo devuelve el cliente HTTP para evitar los problemas de una red real (inestabilidad, lentitud, latencia).
 
 ## Extra
-Se han desarrollado unos tests unitarios para comprobar el correcto funcionamiento del que hablabamos en el último apartado. Los podemos encontrar en la carpeta `tests`. Para ejecutarlos deberemos ejecutar 
+Se han desarrollado unos tests unitarios para comprobar el correcto funcionamiento del que hablabamos en el último apartado. Los podemos encontrar en la carpeta `tests`. Para ejecutarlos deberemos ejecutar :
+``` docker compose exec -T web bash -lc "cd /var/www/html && ./vendor/bin/phpunit" ```
